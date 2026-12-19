@@ -6,7 +6,14 @@ import FinalCTA from './components/FinalCTA/FinalCTA'
 import Footer from './components/Footer/Footer'
 function App ()
 {
-  return ( <div ><Navbar /><Hero /><Services /><Works /><FinalCTA /><Footer /></div> )
+  return ( <div >
+    <Navbar />
+    <Hero />
+    <Services />
+    <Works />
+    <FinalCTA />
+    <Footer />
+  </div> )
 }
 
 export default App
