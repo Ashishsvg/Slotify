@@ -7,6 +7,7 @@ import
     FaClock,
     FaPlus,
     FaTimes,
+    FaArrowLeft
 } from "react-icons/fa";
 
 const API_URL = import.meta.env.VITE_API_URL || "https://slotify-api-envv.onrender.com";
@@ -155,6 +156,12 @@ function MyBookings ()
 
                 <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-10">
                     <div>
+                        <Link
+                            to="/"
+                            className="flex items-center gap-2 text-slate-500 hover:text-indigo-600 mb-8"
+                        >
+                            <FaArrowLeft /> Back to Home
+                        </Link>
                         <h1 className="text-3xl font-bold text-slate-900">
                             My Bookings
                         </h1>
