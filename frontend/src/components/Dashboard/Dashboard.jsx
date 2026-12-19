@@ -8,6 +8,7 @@ import
     FaClock,
     FaCheckCircle,
     FaArrowRight,
+    FaArrowLeft,
     FaPlus,
 } from "react-icons/fa";
 
