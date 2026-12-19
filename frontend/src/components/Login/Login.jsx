@@ -54,6 +54,7 @@ function Login ()
 
             // Store JWT token for authenticated requests
             localStorage.setItem( "token", data.token );
+            localStorage.setItem( "user", JSON.stringify( data.user ) )
             localStorage.setItem( "isLoggedIn", true );
             // Redirect after successful login4
             navigate( "/dashboard" );

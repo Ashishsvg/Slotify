@@ -21,6 +21,7 @@ function Dashboard ()
     const [ error, setError ] = useState( "" );
 
     const user = JSON.parse( localStorage.getItem( "user" ) || "null" );
+    console.log( user )
 
     // GET dashboard appointments
     useEffect( () =>
@@ -140,7 +141,7 @@ function Dashboard ()
                         </p>
 
                         <h1 className="text-3xl font-bold text-slate-900">
-                            Welcome back, { user?.name || "there" }!
+                            Welcome back, { user?.name.split( " " )[ 0 ] || "there" }!
                         </h1>
 
                         <p className="text-slate-500 mt-2">
