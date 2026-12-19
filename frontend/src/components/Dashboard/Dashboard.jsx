@@ -37,7 +37,7 @@ function Dashboard ()
                 }
 
                 const response = await fetch(
-                    `${ import.meta.env.VITE_API_URL || "http://localhost:5000" }/api/appointments/my`,
+                    `${ import.meta.env.VITE_API_URL || "https://slotify-api-envv.onrender.com" }/api/appointments/my`,
                     {
                         method: "GET",
                         headers: {
