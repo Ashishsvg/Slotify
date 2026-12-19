@@ -53,6 +53,7 @@ function Navbar ()
                             onClick={ () =>
                             {
                                 localStorage.setItem( "isLoggedIn", false );
+                                localStorage.clear();
                                 navigate( '/login' )
                             } }
                             className="bg-red-50 text-red-600 px-4 py-2 rounded-lg hover:bg-red-100"
@@ -110,6 +111,7 @@ function Navbar ()
                         </> : <><Link to="/login" onClick={ () =>
                         {
                             localStorage.setItem( "isLoggedIn", false );
+                            localStorage.clear();
                             navigate( '/login' )
                         } }>Logout</Link></>
                     }
