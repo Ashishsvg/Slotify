@@ -128,6 +128,12 @@ function Dashboard ()
                 {/* Welcome */ }
                 <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-5 mb-10">
                     <div>
+                        <Link
+                            to="/"
+                            className="flex items-center gap-2 text-slate-500 hover:text-indigo-600 mb-8"
+                        >
+                            <FaArrowLeft /> Back to Home
+                        </Link>
                         <p className="text-indigo-600 font-medium mb-2">
                             Customer Dashboard
                         </p>
