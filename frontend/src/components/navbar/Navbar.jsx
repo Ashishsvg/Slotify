@@ -103,12 +103,16 @@ function Navbar ()
                         </NavLink>
                     ) ) }
 
-                    { !isLoggedIn && (
+                    { !isLoggedIn ?
                         <>
                             <Link to="/login">Login</Link>
                             <Link to="/register">Get Started</Link>
-                        </>
-                    ) }
+                        </> : <><Link to="/login" onClick={ () =>
+                        {
+                            localStorage.setItem( "isLoggedIn", false );
+                            navigate( '/login' )
+                        } }>Logout</Link></>
+                    }
                 </div>
             ) }
         </nav>
