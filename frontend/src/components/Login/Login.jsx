@@ -56,7 +56,7 @@ function Login ()
             localStorage.setItem( "token", data.token );
             localStorage.setItem( "user", JSON.stringify( data.user ) )
             localStorage.setItem( "isLoggedIn", true );
-            // Redirect after successful login4
+            // Redirect after successful login
             navigate( "/dashboard" );
 
         } catch ( err )

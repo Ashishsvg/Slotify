@@ -20,6 +20,7 @@ function MyBookings ()
     const [ loading, setLoading ] = useState( true );
     const [ error, setError ] = useState( "" );
     const [ cancellingId, setCancellingId ] = useState( null );
+    const [ authError, setAuthError ] = useState( false )
 
     // GET: Fetch logged-in user's appointments
     const getBookings = async () =>
@@ -28,11 +29,7 @@ function MyBookings ()
         {
             const token = localStorage.getItem( "token" );
 
-            if ( !token )
-            {
-                navigate( "/login" );
-                return;
-            }
+
 
             const response = await fetch( `${ API_URL }/api/appointments/my`, {
                 method: "GET",
@@ -45,10 +42,15 @@ function MyBookings ()
 
             if ( response.status === 401 )
             {
+
+                setAuthError( true )
                 localStorage.removeItem( "token" );
                 localStorage.removeItem( "user" );
-                navigate( "/login" );
-                return;
+                setTimeout( () =>
+                {
+                    navigate( "/login" );
+                    return;
+                }, 4000 )
             }
 
             if ( !response.ok )
@@ -178,80 +180,82 @@ function MyBookings ()
                     </Link>
                 </div>
 
+                { authError && ( <div className="text-center flex flex-col"><h1>You need to login to see appointments</h1><p>redirecting to login in 5...</p></div> ) }
+
                 { error && (
                     <div className="bg-red-50 text-red-600 p-4 rounded-xl mb-6">
                         { error }
                     </div>
                 ) }
+                { !authError &&
+                    <div className="space-y-5">
 
-                <div className="space-y-5">
+                        { bookings.map( ( booking ) => (
+                            <div
+                                key={ booking._id }
+                                className="bg-white border border-slate-100 shadow-sm rounded-2xl p-6"
+                            >
+                                <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-5">
 
-                    { bookings.map( ( booking ) => (
-                        <div
-                            key={ booking._id }
-                            className="bg-white border border-slate-100 shadow-sm rounded-2xl p-6"
-                        >
-                            <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-5">
+                                    <div>
+                                        <div className="flex flex-wrap items-center gap-3">
+                                            <h2 className="text-xl font-semibold text-slate-900">
+                                                { booking.serviceId?.name || "Service unavailable" }
+                                            </h2>
 
-                                <div>
-                                    <div className="flex flex-wrap items-center gap-3">
-                                        <h2 className="text-xl font-semibold text-slate-900">
-                                            { booking.serviceId?.name || "Service unavailable" }
-                                        </h2>
+                                            <span
+                                                className={ `text-xs font-semibold px-3 py-1 rounded-full ${ booking.status === "upcoming"
+                                                    ? "bg-indigo-50 text-indigo-600"
+                                                    : booking.status === "completed"
+                                                        ? "bg-green-50 text-green-600"
+                                                        : "bg-red-50 text-red-600"
+                                                    }` }
+                                            >
+                                                { booking.status }
+                                            </span>
+                                        </div>
 
-                                        <span
-                                            className={ `text-xs font-semibold px-3 py-1 rounded-full ${ booking.status === "upcoming"
-                                                ? "bg-indigo-50 text-indigo-600"
-                                                : booking.status === "completed"
-                                                    ? "bg-green-50 text-green-600"
-                                                    : "bg-red-50 text-red-600"
-                                                }` }
+                                        <div className="flex flex-wrap gap-5 mt-4 text-sm text-slate-500">
+                                            <span className="flex items-center gap-2">
+                                                <FaCalendarAlt />
+                                                { formatDate( booking.date ) }
+                                            </span>
+
+                                            <span className="flex items-center gap-2">
+                                                <FaClock />
+                                                { booking.timeSlot }
+                                            </span>
+                                        </div>
+
+                                        <p className="text-sm text-slate-500 mt-3">
+                                            Reason: { booking.reason || "Not specified" }
+                                        </p>
+
+                                        <p className="text-sm font-semibold text-indigo-600 mt-2">
+                                            ₹{ booking.price }
+                                        </p>
+                                    </div>
+
+                                    { booking.status === "upcoming" && (
+                                        <button
+                                            onClick={ () => handleCancel( booking._id ) }
+                                            disabled={ cancellingId === booking._id }
+                                            className="flex items-center justify-center gap-2 border border-red-200 text-red-600 hover:bg-red-50 disabled:opacity-50 px-4 py-2 rounded-lg transition"
                                         >
-                                            { booking.status }
-                                        </span>
-                                    </div>
+                                            <FaTimes />
+                                            { cancellingId === booking._id
+                                                ? "Cancelling..."
+                                                : "Cancel" }
+                                        </button>
+                                    ) }
 
-                                    <div className="flex flex-wrap gap-5 mt-4 text-sm text-slate-500">
-                                        <span className="flex items-center gap-2">
-                                            <FaCalendarAlt />
-                                            { formatDate( booking.date ) }
-                                        </span>
-
-                                        <span className="flex items-center gap-2">
-                                            <FaClock />
-                                            { booking.timeSlot }
-                                        </span>
-                                    </div>
-
-                                    <p className="text-sm text-slate-500 mt-3">
-                                        Reason: { booking.reason || "Not specified" }
-                                    </p>
-
-                                    <p className="text-sm font-semibold text-indigo-600 mt-2">
-                                        ₹{ booking.price }
-                                    </p>
                                 </div>
-
-                                { booking.status === "upcoming" && (
-                                    <button
-                                        onClick={ () => handleCancel( booking._id ) }
-                                        disabled={ cancellingId === booking._id }
-                                        className="flex items-center justify-center gap-2 border border-red-200 text-red-600 hover:bg-red-50 disabled:opacity-50 px-4 py-2 rounded-lg transition"
-                                    >
-                                        <FaTimes />
-                                        { cancellingId === booking._id
-                                            ? "Cancelling..."
-                                            : "Cancel" }
-                                    </button>
-                                ) }
-
                             </div>
-                        </div>
-                    ) ) }
+                        ) ) }
 
-                </div>
-
-                { bookings.length === 0 && (
+                    </div>
+                }
+                { bookings.length || authError === 0 && (
                     <div className="text-center bg-white rounded-2xl p-12">
                         <h2 className="text-xl font-semibold">
                             No appointments yet
